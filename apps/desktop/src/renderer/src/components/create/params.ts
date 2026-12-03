@@ -132,6 +132,19 @@ export const DEFAULT_PARAMS: MusicParams = {
 // always shown under the style field
 export const FIXED_GENRES = ['techno', 'rock', 'pop', 'edm', 'soul', 'jazz', 'metal', 'country', 'latin']
 
+// Vietnamese genre chips, shown first when the interface language is Vietnamese. The chip shows the Vietnamese name;
+// clicking it adds the English style description (the music models understand English tags best).
+export const VI_GENRE_STYLES: Record<string, string> = {
+  'V-Pop': 'v-pop, modern vietnamese pop, catchy melody, polished production, emotional vocal',
+  'Bolero': 'vietnamese bolero, slow rumba-bolero rhythm, nylon guitar, warm male vocal, nostalgic',
+  'Vinahouse': 'vinahouse, 132-140 bpm, heavy offbeat bass, vietnamese club',
+  'Lo-fi Việt': 'vietnamese lo-fi, chill, dusty vinyl, mellow piano, soft beat, sentimental',
+  'Nhạc trẻ': 'vietnamese nhac tre, upbeat pop ballad, bright piano and guitar, youthful vocal',
+  'Rap Việt': 'vietnamese rap, boom bap and trap drums, rhythmic flow, deep bass',
+  'Dân ca': 'vietnamese folk music dan ca, traditional bamboo flute, dan tranh zither, gentle pentatonic melody',
+}
+export const VI_GENRES = Object.keys(VI_GENRE_STYLES)
+
 export const GENRES = [
   'grunge', 'trance', 'afro-cuban jazz', 'cape verdean', 'garage', 'acoustic rock', 'deep house',
   'lofi hip hop', 'synthwave', 'orchestral cinematic', 'drum and bass', 'bossa nova',

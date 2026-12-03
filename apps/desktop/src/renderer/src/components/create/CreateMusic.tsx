@@ -14,9 +14,10 @@ import { TrainLora } from './TrainLora'
 import { importAudioFiles } from '../timeline/Timeline'
 import { seedAnalysis } from '../../beatmatch/store'
 import { useMusicJob } from '../../stores/musicJob.store'
+import i18n from '../../i18n'
 import { tr, trf } from '../../i18n/tr'
 import {
-  DEFAULT_PARAMS, FIXED_GENRES, GENRES, KEYS, LANGUAGES, LAYERS, TIME_SIGNATURES, paramsFromSettings, toRequest,
+  DEFAULT_PARAMS, FIXED_GENRES, GENRES, VI_GENRES, VI_GENRE_STYLES, KEYS, LANGUAGES, LAYERS, TIME_SIGNATURES, paramsFromSettings, toRequest,
   type MusicParams
 } from './params'
 
@@ -435,8 +436,9 @@ export function CreateMusic(): React.ReactElement {
       const j = Math.floor((s / 233280) * (i + 1));
       [a[i], a[j]] = [a[j], a[i]]
     }
-    return [...FIXED_GENRES, ...a.slice(0, 3)]
-  }, [chipSeed])
+    const vi = (i18n.language || 'en').startsWith('vi') ? VI_GENRES : []
+    return [...vi, ...FIXED_GENRES, ...a.slice(0, 3)]
+  }, [chipSeed, i18n.language])
 
   // every song lands on bar 1 (so that several songs start together) and is beat matched like any new audio
   const addToProject = useCallback((job: MusicJob) => {
@@ -629,7 +631,7 @@ export function CreateMusic(): React.ReactElement {
             <div style={{ display: 'flex', gap: 6, alignItems: 'center', flexWrap: 'wrap' }}>
               {chips.map((g) => (
                 <button key={g} className="btn btn-ghost" style={{ fontSize: 11, padding: '2px 9px', whiteSpace: 'nowrap', flexShrink: 0 }}
-                  onClick={() => set('prompt', p.prompt.trim() ? `${p.prompt.trim()}, ${g}` : g)}>{g}</button>
+                  onClick={() => set('prompt', p.prompt.trim() ? `${p.prompt.trim()}, ${VI_GENRE_STYLES[g] ?? g}` : (VI_GENRE_STYLES[g] ?? g))}>{g}</button>
               ))}
               <IconBtn title={tr("Show other genres")} onClick={() => setChipSeed((s) => s + 1)}>⇄</IconBtn>
             </div>
