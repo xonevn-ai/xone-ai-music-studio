@@ -2452,5 +2452,6 @@
   "DYNAMIC EQ": "EQ ĐỘNG",
   "12 bands": "12 dải",
   "bass below this frequency in mono (all the way left: off)": "bass dưới tần số này chuyển sang mono (kéo hết sang trái: tắt)",
-  "left / right balance": "cân bằng trái / phải"
+  "left / right balance": "cân bằng trái / phải",
+  "Apple Silicon: the AI runs on the processor for now (Metal GPU support is not built in yet)": "Apple Silicon: hiện AI chạy trên bộ xử lý (chưa hỗ trợ GPU Metal)"
 }
